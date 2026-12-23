@@ -1,11 +1,11 @@
-# Render Blueprint: one web service (the whole Next.js app) plus PostgreSQL.
+# Render Blueprint: one web service (the whole Next.js app). PostgreSQL is on Neon.
 # See docs/deployment-render.md before using it.
 services:
   - type: web
     name: companyos
     runtime: node
     region: singapore
-    plan: starter
+    plan: free
     buildCommand: npm ci && npm run build
     # Sets up database roles, applies migrations, then starts the app.
     startCommand: npm run start:render
@@ -24,17 +24,10 @@ services:
       - key: AUTH_DB_PASSWORD
         generateValue: true
       - key: MIGRATION_DATABASE_URL
-        fromDatabase:
-          name: companyos-db
-          property: connectionString
+        sync: false
       - key: RESEND_API_KEY
         sync: false
       - key: EMAIL_FROM
         sync: false
       - key: UPLOAD_REQUIRE_ANTIVIRUS
         value: "false"
-databases:
-  - name: companyos-db
-    region: singapore
-    databaseName: companyos
-    user: companyos_owner
